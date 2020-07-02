@@ -67,3 +67,39 @@ Ah, you thought you can start already, didn't you? I have to disappoint you. It 
 
 Go to `modules/realm_vslam/realm_vslam_base/visual_slam_settings.h` and add a settings config for your custom slam. There are several examples in that file already, some of them are not really used anymore but can offer you a nice 'How to'. The minimal working example should look something like this:
 
+![Visual SLAM interface](https://github.com/laxnpander/OpenREALM/wiki/imgs/visual_slam_settings.png)
+
+***
+
+**Add your settings to the visual SLAM settings factory**
+
+It is good OpenREALM knows now about the settings you might provide. But it doesn't know what settings class to create from your yaml in the first place. To achieve this add the following lines:
+
+```
+// in visual_slam_settings_factory.cpp
+if (method == "CUSTOM_SLAM")
+    return loadDefault<CustomSlamSettings>(filepath, directory);
+```
+
+***
+
+**Add your interface into the visual SLAM factory**
+
+It's not too many steps anymore, I promise. Next step is to add your custom interface into the visual SLAM factory, so OpenREALM creates it properly. To understand the lines, one has to know that OpenREALM must be provided with a settings file for the visual SLAM to be used. This settings file has a line stating what 'type' it is, so basically the name of the framework. It will read 'type' and compare it to the string he finds in the factory. If it exists, he will happily create an instance of your custom SLAM. The following is necessary:
+
+```
+// in visual_slam_factory.h
+elif USE_CUSTOM_SLAM
+  #include <realm_vslam_base/custom_slam.h>
+```
+
+```
+// in visual_slam_factory.cpp
+#elif USE_OPEN_VSLAM
+  if ((*vslam_set)["type"].toString() == "CUSTOM_VSLAM")
+    return std::make_shared<CustomSlam>(vslam_set, cam_set);
+```
+
+**Note that the hash defines must be identical to the "add_definitions(...)" you put in the CMakeLists.txt earlier!**
+**Note also, that the string comparison must be equal to the 'type' you provide in the custom_slam_settings.yaml!**
+
