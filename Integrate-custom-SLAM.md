@@ -51,5 +51,19 @@ Well done my Padawan. If you did everything right OpenREALM will now be able to 
 
 * Create an interface class
 
-Create the interface class which you named prior in line #5 and #6. So likely something like `custom_slam.h` and `custom_slam.cpp` and put it into the realm_vslam_base folder.
+Create the interface class which you named prior in line #5 and #6. So likely something like `custom_slam.h` and `custom_slam.cpp` and put it into the realm_vslam_base folder. Here is a minimal example:
+
+![Visual SLAM interface](https://github.com/laxnpander/OpenREALM/wiki/imgs/vslam_interface_impl.png)
+
+Not that these are just the absolute bare minimum functions to implement. Have a look into visual_slam_IF.h for other virtual functions to implement. Your SLAM should follow this basic workflow, if it doesn't, you are going to have a very hard time to integrate it. But if you ask me, this should be generic enough, isn't it?
+
+You can either directly implement these functions, or let just create empty functions. I'd recommend the latter, so we can first check if your package is correctly found and integrated into OpenREALM before you implement the details on how to use your framework.
+
+***
+
+**Provide a custom settings file**
+
+Ah, you thought you can start already, didn't you? I have to disappoint you. It is not quite ready for a build call. Because OpenREALM is reading all its settings from yaml files, it is convenient to use this for your custom SLAM as well. But you don't have to put too much thought into it right now, we can also leave it empty until we really want to use it.
+
+Go to `modules/realm_vslam/realm_vslam_base/visual_slam_settings.h` and add a settings config for your custom slam. There are several examples in that file already, some of them are not really used anymore but can offer you a nice 'How to'. The minimal working example should look something like this:
 
