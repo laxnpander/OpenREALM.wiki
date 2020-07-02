@@ -1,4 +1,4 @@
-OpenREALM is designed in such way, that it takes minimal effort to implement custom SLAM approaches (hopefully). There is basically X important steps to follow:
+OpenREALM is designed in such way, that it takes minimal effort (hopefully) to implement custom SLAM approaches. There are basically X important steps, that are described in the following.
 
 ***
 
