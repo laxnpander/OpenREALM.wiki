@@ -110,3 +110,28 @@ Now you are ready to compile OpenREALM with your custom SLAM framework for the f
 
 **Create a settings file and load it**
 
+Up to this point we haven't filled the functions of your interface. This is quite an individual task, but you can find an example in the `orb_slam.cpp` file. Basically all you have to do is instantiate your framework and define how to feed the data into it. One last important step on OpenREALM side has to be done though. 
+
+If you have a look at our ROS1 bridge: https://github.com/laxnpander/OpenREALM_ROS1_Bridge you will see that we work with "profiles", which is more or less a fancy word for a collection of settings. In the roslaunch file you will also see, that these profiles are loaded at start. Within the profile there is also a hint on what visual SLAM framework should be used. For your custom slam such a settings file does not yet exist. Go to `OpenREALM_ROS1_Bridge/realm_ros/profiles/your_profile/pose_estimation/method` and create a new file named `custom_slam_settings.yaml`. This file should contain the same settings that you added earlier in the `visual_slam_settings.h`. We left it empty, so you don't have to add much. However, **two parameters are required**:
+1) type: CUSTOM_SLAM -> You remember the line you added in the visual slam factory? It was comparing a string "type" to different options and then instantiates the SLAM framework based on that information. This here must exactly match the string that is compared to in `visual_slam_factory.cpp`.
+2) resizing: 1.0 -> This is also a parameter that is always read. It sets the factor the image dimensions (width, height) are multiplied with. The smaller the number, the smaller the image the SLAM is working with. Ideally you go with the full resolution (1.0), but sometimes on lower resource machines it might be necessary to make it 0.5 or less.
+
+***
+
+**Run it**
+
+If you use our ROS1 bridge, the last step really is to add the framework you want to use to the roslaunch file. It is basically just a sanity check that you know what framework you compiled with and that it uses your exact choice. Here the respective part of the roslaunch file. The interesting part is the "config/method". The name provided here must match the name you gave your settings file like {name}_settings.yaml
+
+```
+    <node pkg="realm_ros" type="realm_stage_node" name="realm_pose_estimation" output="screen">
+        <param name="stage/type" type="string" value="pose_estimation"/>
+	    <param name="stage/master" type="bool" value="true"/>
+        <param name="topics/input" type="string" value="$(arg topic_adapter)"/>
+        <param name="topics/output" type="string" value="$(arg topic_pose_est)"/>
+        <param name="config/id" type="string" value="$(arg camera_id)"/>
+        <param name="config/profile" type="string" value="alexa_reco"/>
+        <param name="config/method" type="string" value="custom_slam"/>
+    </node>
+```
+
+That's it, you are ready to go for a run!
