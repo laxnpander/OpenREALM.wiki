@@ -43,3 +43,13 @@ This is one of the crucial steps. So let's understand it line by line:
 #7: Let people know it worked selecting your custom SLAM during configuration phase. It can save trouble, trust me.
 ```
 
+***
+
+**Provide an interface class on how your SLAM works**
+
+Well done my Padawan. If you did everything right OpenREALM will now be able to find your framework and link against it. However, it is not yet the right time to test it. It would escalate in build errors, because OpenREALM expects to find some interface class that you already named, but won't find any. So here is what to do next.
+
+* Create an interface class
+
+Create the interface class which you named prior in line #5 and #6. So likely something like `custom_slam.h` and `custom_slam.cpp` and put it into the realm_vslam_base folder.
+
