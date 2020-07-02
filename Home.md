@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="OpenREALM Logo" src="https://github.com/laxnpander/OpenREALM/blob/cmake_only/resources/imgs/logo.png?raw=true">
+  <img alt="OpenREALM Logo" src="https://github.com/laxnpander/OpenREALM/blob/master/resources/imgs/logo.png?raw=true">
 </p>
 
 Welcome to the official OpenREALM documentation! Let these pages be your guide in exploring the wonders of real-time mapping. I will try to keep it up-to-date, but the code is still under constant change, so let me know when something seems fishy or outdated and I try to renew it asap. 
