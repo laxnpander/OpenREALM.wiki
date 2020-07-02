@@ -85,7 +85,7 @@ if (method == "CUSTOM_SLAM")
 
 **Add your interface into the visual SLAM factory**
 
-It's not too many steps anymore, I promise. Next step is to add your custom interface into the visual SLAM factory, so OpenREALM creates it properly. To understand the lines, one has to know that OpenREALM must be provided with a settings file for the visual SLAM to be used. This settings file has a line stating what 'type' it is, so basically the name of the framework. It will read 'type' and compare it to the string he finds in the factory. If it exists, he will happily create an instance of your custom SLAM. The following is necessary:
+It's not too many steps anymore, I promise. Next is to add your custom interface into the visual SLAM factory, so OpenREALM creates it properly. To understand the lines, one has to know that OpenREALM must be provided with a settings file for the visual SLAM to be used. This settings file has a line stating what 'type' it is, so basically the name of the framework. It will read 'type' and compare it to the string he finds in the factory. If it exists, he will happily create an instance of your custom SLAM. To achieve this for your custom SLAM this is necessary:
 
 ```
 // in visual_slam_factory.h
@@ -100,9 +100,13 @@ elif USE_CUSTOM_SLAM
     return std::make_shared<CustomSlam>(vslam_set, cam_set);
 ```
 
-**Note that the hash defines must be identical to the "add_definitions(...)" you put in the CMakeLists.txt earlier!**
+**Note that the hash defines must be identical to the ${VSLAM_IF_COMPILE_FLAG} you put in the CMakeLists.txt earlier!**
 
 **Note also, that the string comparison must be equal to the 'type' you provide in the custom_slam_settings.yaml!**
 
+Now you are ready to compile OpenREALM with your custom SLAM framework for the first time. If you did everything right it should successfully build with the standard procedures given in the readme. 
+
 ***
+
+**Create a settings file and load it**
 
