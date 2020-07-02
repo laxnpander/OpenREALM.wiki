@@ -101,5 +101,8 @@ elif USE_CUSTOM_SLAM
 ```
 
 **Note that the hash defines must be identical to the "add_definitions(...)" you put in the CMakeLists.txt earlier!**
+
 **Note also, that the string comparison must be equal to the 'type' you provide in the custom_slam_settings.yaml!**
+
+***
 
