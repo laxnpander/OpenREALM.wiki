@@ -34,12 +34,12 @@ elseif(VSLAM_IMPL_TYPE STREQUAL "CUSTOM_SLAM")
 This is one of the crucial steps. So let's understand it line by line:
 
 ```
-#1: We add a definition that is going to be passed into our code so we can instantiate the custom SLAM inside OpenREALM
+#1: First we add a definition that is going to be passed into our code so we can instantiate the custom SLAM inside OpenREALM
 #2: We set the library name of our custom SLAM. This must be identical to the definition in the CMake config. So basically further down the line we will call find_package(VSLAM_IMPL_LIB), so make sure the name is correct!
 #3: At best the headers are found in your cmake target.
 #4: This is a first foreshadowing of what's coming. Very soon we will need to implement an interface class, so OpenREALM knows how to pass data to your custom SLAM.
 #5: Same as #5 just the source file for your future interface.
-#6: First we check if custom slam was really selected in the beginning (at set(VSLAM_IMPL_TYPE ...)).
+#6: Here we check if custom slam was really selected in the beginning (at set(VSLAM_IMPL_TYPE ...)).
 #7: Let people know it worked selecting your custom SLAM during configuration phase. It can save trouble, trust me.
 ```
 
